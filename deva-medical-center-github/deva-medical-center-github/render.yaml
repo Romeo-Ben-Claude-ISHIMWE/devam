@@ -1,0 +1,29 @@
+# Render Blueprint — creates the Deva Medical Center website with a permanent disk
+# for the database and uploaded photos/videos.
+# Render dashboard → New → Blueprint → choose this repository → Apply.
+services:
+  - type: web
+    name: deva-medical-center
+    runtime: node
+    plan: starter            # paid plan needed: free instances cannot keep the database
+    region: frankfurt        # closest Render region to Rwanda
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: SUPERADMIN_EMAIL
+        value: superadmin@devamc.com
+      - key: SUPERADMIN_PASSWORD
+        sync: false          # Render asks you to type it when you apply the Blueprint
+    disk:
+      name: deva-data
+      mountPath: /var/data
+      sizeGB: 1

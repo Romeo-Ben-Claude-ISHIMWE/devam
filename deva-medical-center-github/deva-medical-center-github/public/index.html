@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deva Medical Center — Book a doctor online or on WhatsApp</title>
+  <meta name="description" content="Book appointments with specialists online or on WhatsApp, see doctors' schedules and track your visit in real time." />
+  <link rel="icon" type="image/png" href="img/deva-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-in">
+      <span data-s="opening_hours"></span>
+      <span class="topbar-right"><a data-href-tel="emergency_phone" class="emerg"><b>Emergency</b> <span data-s="emergency_phone"></span></a><a data-href-tel="phone"><span data-s="phone"></span></a></span>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-in">
+      <a href="#home" class="brand" id="brandTop" aria-label="Home"><span class="brand-mark" id="brandMark"></span><span class="brand-name" data-s="hospital_name"></span></a>
+      <nav class="links" id="navLinks">
+        <a href="#home">Home</a><a href="#about-us">About us</a><a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#news">News</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost hide-sm" href="#track"><span data-icon="search" data-size="16"></span> Track booking</a>
+        <button class="btn btn-primary" data-book>Book appointment</button>
+        <button class="burger" id="burger" aria-label="Menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HOME ================= -->
+    <div class="page" data-page="home">
+    <!-- HERO / SLIDESHOW (full width) -->
+    <section class="hero hero-full">
+      <div class="show" id="show" aria-roledescription="carousel" aria-label="Highlights">
+        <div class="show-track" id="showTrack" tabindex="0"></div>
+        <button class="show-arrow prev" id="showPrev" aria-label="Previous slide"></button>
+        <button class="show-arrow next" id="showNext" aria-label="Next slide"></button>
+        <div class="show-ctrl">
+          <div class="show-dots" id="showDots" role="tablist" aria-label="Choose slide"></div>
+          <button class="show-btn" id="showPlay" aria-label="Pause slideshow"></button>
+        </div>
+        <div class="show-progress"><i id="showBar"></i></div>
+      </div>
+
+      <div class="wrap">
+        <form class="qbar card" id="qBar" aria-label="Quick booking" onsubmit="return false">
+          <div class="qbar-head"><span class="eyebrow quick-badge"><span class="pulse"></span> <span id="heroBadge">Doctors available today</span></span><b>Book an appointment</b></div>
+          <label>Service<select id="qService"></select></label>
+          <label>Doctor<select id="qDoctor"></select></label>
+          <div class="quick-next" id="qNext"></div>
+          <div class="qbar-btns">
+            <button type="button" class="btn btn-primary" id="qGo">See available times <span data-icon="arrowRight"></span></button>
+            <a class="btn btn-wa" id="heroWa" target="_blank" rel="noopener"><span data-icon="whatsapp"></span> WhatsApp</a>
+          </div>
+        </form>
+        <div class="stats">
+          <div><b data-s="stat_years"></b><span>years of experience</span></div>
+          <div><b data-s="stat_doctors"></b><span>medical staff</span></div>
+          <div><b data-s="stat_patients"></b><span>patients treated</span></div>
+          <div><b data-s="stat_insurances"></b><span>insurance partners</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section home-sec">
+      <div class="wrap">
+        <div class="sec-head"><div><span class="kicker">Departments</span><h2>Specialist care, <em>all in one place.</em></h2></div><a class="see-all" href="#services">All departments <span data-icon="arrowRight" data-size="16"></span></a></div>
+        <div class="dept-tiles" id="homeDepts"></div>
+      </div>
+    </section>
+
+    <section class="section home-sec alt">
+      <div class="wrap">
+        <div class="sec-head"><div><span class="kicker">Our specialists</span><h2>Doctors who <em>take time</em> to listen.</h2></div><a class="see-all" href="#doctors">All doctors &amp; schedules <span data-icon="arrowRight" data-size="16"></span></a></div>
+        <div class="doc-grid" id="homeDocs"></div>
+      </div>
+    </section>
+
+    <section class="section home-sec home-sched" id="home-schedule">
+      <div class="wrap">
+        <div class="sec-head"><div><span class="kicker">Weekly schedule</span><h2>When our doctors <em>see patients.</em></h2></div><p class="muted">Hours are kept up to date by the clinic. Tap a doctor to book.</p></div>
+        <p class="swipe-hint">Swipe the table sideways to see every day →</p><div class="table-scroll"><table class="sched" data-sched></table></div>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section class="section how">
+      <div class="wrap">
+        <div class="sec-head center"><div><span class="kicker">How it works</span><h2>From booking to check-out <em>in three steps.</em></h2></div></div>
+        <div class="how-grid">
+          <div class="how-step"><span class="n">01</span><h3>Pick a time</h3><p>Choose a service and doctor online or on WhatsApp — only free slots are shown.</p></div>
+          <div class="how-step"><span class="n">02</span><h3>Get your reference</h3><p>You receive a booking reference instantly, on screen and on WhatsApp.</p></div>
+          <div class="how-step"><span class="n">03</span><h3>Track your visit</h3><p>See when you're confirmed, checked in and how many patients are ahead.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section home-sec">
+      <div class="wrap">
+        <div class="sec-head"><div><span class="kicker">Health blog</span><h2>News and <em>health tips.</em></h2></div><a class="see-all" href="#news">All articles <span data-icon="arrowRight" data-size="16"></span></a></div>
+        <div class="news-grid" id="homeNews"></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap cta-in">
+        <div><h2>Need an appointment?</h2><p>Choose a time online, send us a WhatsApp message, or call reception.</p></div>
+        <div class="cta-actions"><button class="btn btn-accent btn-lg" data-book>Book online</button><a class="btn btn-lg cta-ghost wa-link" target="_blank" rel="noopener"><span data-icon="whatsapp"></span> WhatsApp</a><a class="btn btn-lg cta-ghost" data-href-tel="phone"><span data-icon="phone"></span> <span data-s="phone"></span></a></div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ================= ABOUT US ================= -->
+    <div class="page" data-page="about-us" hidden>
+      <header class="page-head"><div class="wrap ph-in"><div class="ph-text">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>›</span><span>About us</span></nav>
+        <h1><span data-s="about_title"></span></h1></div><div class="ph-actions"><button class="btn btn-primary" data-book>Book appointment</button><a class="btn btn-wa wa-link" target="_blank" rel="noopener"><span data-icon="whatsapp"></span> WhatsApp</a></div></div></header>
+
+    <!-- ABOUT US -->
+    <section class="section about about-page">
+      <div class="wrap about-grid">
+        <div class="about-art" aria-hidden="true">
+          <div class="art-card a1"><span data-icon="activity"></span><div><b>Live queue</b><small>2 patients ahead of you</small></div></div>
+          <div class="art-card a2"><span data-icon="checkCircle"></span><div><b>Booking confirmed</b><small>Ref DMC-8KD2QA · 10:30</small></div></div>
+          <div class="art-card a3"><span data-icon="flask"></span><div><b>Lab results ready</b><small>On-site laboratory</small></div></div>
+          <div class="art-motto" id="motto"></div>
+          <div class="art-ring"></div>
+        </div>
+        <div class="about-copy">
+          <div class="atabs" role="tablist" aria-label="About us">
+            <button role="tab" id="at-story" aria-selected="true" aria-controls="ap-story">Our story</button>
+            <button role="tab" id="at-mission" aria-selected="false" aria-controls="ap-mission">Mission & vision</button>
+            <button role="tab" id="at-values" aria-selected="false" aria-controls="ap-values">Our values</button>
+            <button role="tab" id="at-why" aria-selected="false" aria-controls="ap-why">Why Deva</button>
+          </div>
+          <div class="apanel" role="tabpanel" id="ap-story" aria-labelledby="at-story">
+            <p class="muted big" data-s="about_text"></p>
+            <div class="facts" id="facts"></div>
+          </div>
+          <div class="apanel" role="tabpanel" id="ap-mission" aria-labelledby="at-mission" hidden>
+            <div class="mv"><div><small>Our mission</small><p data-s="mission_text"></p></div><div><small>Our vision</small><p data-s="vision_text"></p></div></div>
+          </div>
+          <div class="apanel" role="tabpanel" id="ap-values" aria-labelledby="at-values" hidden><ul class="values" id="values"></ul></div>
+          <div class="apanel" role="tabpanel" id="ap-why" aria-labelledby="at-why" hidden>
+            <ul class="features">
+              <li><span data-icon="whatsapp"></span><div><b>Book on WhatsApp</b><p>Our assistant shows real-time availability and confirms in seconds.</p></div></li>
+              <li><span data-icon="activity"></span><div><b>Track your visit</b><p>Follow your booking from confirmed to checked-in to completed.</p></div></li>
+              <li><span data-icon="flask"></span><div><b>On-site laboratory</b><p>Blood, urine, microbiology and hormone tests without leaving the clinic.</p></div></li>
+              <li><span data-icon="users"></span><div><b>We speak your language</b><p data-s="languages_text"></p></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <section class="section stats-sec"><div class="wrap"><div class="stats">
+        <div><b data-s="stat_years"></b><span>years of experience</span></div>
+        <div><b data-s="stat_doctors"></b><span>medical staff</span></div>
+        <div><b data-s="stat_patients"></b><span>patients treated</span></div>
+        <div><b data-s="stat_insurances"></b><span>insurance partners</span></div>
+      </div></div></section>
+    </div>
+
+    <!-- ================= SERVICES ================= -->
+    <div class="page" data-page="services" hidden>
+      <header class="page-head"><div class="wrap ph-in"><div class="ph-text">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>›</span><span>Services</span></nav>
+        <h1>Departments &amp; <em>services</em></h1><p class="lead">Every department, what it covers, and how to book. Prices are confirmed by reception.</p></div><div class="ph-actions"><button class="btn btn-primary" data-book>Book appointment</button><a class="btn btn-wa wa-link" target="_blank" rel="noopener"><span data-icon="whatsapp"></span> WhatsApp</a></div></div></header>
+
+      <section class="section page-body" id="services">
+        <div class="wrap">
+          <div class="toolbar"><div class="chips" id="svcFilter"></div></div>
+          <div class="svc-grid" id="svcGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= DOCTORS ================= -->
+    <div class="page" data-page="doctors" hidden>
+      <header class="page-head"><div class="wrap ph-in"><div class="ph-text">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>›</span><span>Doctors & schedules</span></nav>
+        <h1>Our doctors &amp; <em>weekly schedules</em></h1><p class="lead">See who is available, when they consult, and book a free time in a few taps.</p></div><div class="ph-actions"><button class="btn btn-primary" data-book>Book appointment</button><a class="btn btn-wa wa-link" target="_blank" rel="noopener"><span data-icon="whatsapp"></span> WhatsApp</a></div></div></header>
+
+      <section class="section page-body" id="doctors">
+        <div class="wrap">
+          <div class="toolbar"><div class="chips" id="docFilter"></div><div class="search"><span data-icon="search"></span><input id="docSearch" placeholder="Search doctor or specialty" /></div></div>
+          <div class="doc-grid" id="docGrid"></div>
+        </div>
+      </section>
+      <section class="section schedule-sec" id="schedule">
+        <div class="wrap">
+          <div class="sec-head"><div><span class="kicker">Weekly schedule</span><h2>When our doctors <em>see patients.</em></h2></div><p class="muted">Hours are kept up to date by the clinic. Tap a doctor to book.</p></div>
+          <p class="swipe-hint">Swipe the table sideways to see every day →</p><div class="table-scroll"><table class="sched" id="schedTable" data-sched></table></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= NEWS ================= -->
+    <div class="page" data-page="news" hidden>
+      <header class="page-head"><div class="wrap ph-in"><div class="ph-text">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>›</span><span>News</span></nav>
+        <h1>News &amp; <em>health tips</em></h1><p class="lead">Announcements from the clinic and practical advice from our doctors.</p></div></div></header>
+
+      <section class="section page-body" id="news"><div class="wrap"><div class="news-grid" id="newsGrid"></div></div></section>
+    </div>
+
+    <!-- ================= TRACK ================= -->
+    <div class="page" data-page="track" hidden>
+    <!-- TRACK -->
+    <section class="section track-sec" id="track">
+      <div class="wrap track-grid">
+        <div>
+          <span class="kicker light">Track your booking</span>
+          <h2>Where is my appointment <em>right now?</em></h2>
+          <p class="big">Enter the reference you received and the phone number used to book. You'll see your status, queue position and full history.</p>
+          <form class="track-form" id="trackForm">
+            <input name="ref" placeholder="Reference e.g. DMC-AB12CD" required autocomplete="off" />
+            <input name="phone" placeholder="Phone number" required inputmode="tel" />
+            <button class="btn btn-accent">Track</button>
+          </form>
+          <p class="small light-muted">Tip: on WhatsApp, simply send your reference code to our number.</p>
+        </div>
+        <div class="track-result" id="trackResult">
+          <div class="track-empty"><span data-icon="activity"></span><p>Your booking status will appear here.</p></div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ================= CONTACT ================= -->
+    <div class="page" data-page="contact" hidden>
+      <header class="page-head"><div class="wrap ph-in"><div class="ph-text">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>›</span><span>Contact</span></nav>
+        <h1>We're here <em>when you need us.</em></h1></div><div class="ph-actions"><button class="btn btn-primary" data-book>Book appointment</button><a class="btn btn-wa wa-link" target="_blank" rel="noopener"><span data-icon="whatsapp"></span> WhatsApp</a></div></div></header>
+
+      <section class="section page-body" id="contact">
+        <div class="wrap contact-grid">
+          <ul class="contact-list card">
+            <li><span data-icon="map"></span><div><small>Address</small><b data-s="address"></b></div></li>
+            <li><span data-icon="phone"></span><div><small>Phone</small><a data-href-tel="phone"><b data-s="phone"></b></a></div></li>
+            <li><span data-icon="whatsapp"></span><div><small>WhatsApp</small><a id="contactWa" target="_blank" rel="noopener"><b>Chat with us</b></a></div></li>
+            <li id="mailRow"><span data-icon="mail"></span><div><small>Email</small><a id="contactMail"><b data-s="email"></b></a></div></li>
+            <li><span data-icon="clock"></span><div><small>Opening hours</small><b data-s="opening_hours"></b></div></li>
+            <li><span data-icon="ambulance"></span><div><small>Emergency (ambulance)</small><a data-href-tel="emergency_phone"><b data-s="emergency_phone"></b></a></div></li>
+          </ul>
+          <div class="map card" id="mapBox"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div class="foot-brand"><a class="brand light" href="#home" id="brandFoot" aria-label="Home"><span class="brand-mark" id="brandMark2"></span><span class="brand-name" data-s="hospital_name"></span></a><p data-s="tagline"></p><div class="socials" id="socials"></div></div>
+      <div><h4>Patients</h4><a href="#" data-book>Book appointment</a><a href="#track">Track a booking</a><a href="#doctors">Find a doctor</a><a href="#schedule">Doctors' schedules</a></div>
+      <div><h4>Clinic</h4><a href="#about-us">About us</a><a href="#services">Departments</a><a href="#news">News &amp; health tips</a><a href="#contact">Contact</a><a href="/admin">Staff portal</a></div>
+      <div><h4>Visit us</h4><p class="foot-line" data-s="address"></p><p class="foot-line" data-s="opening_hours"></p><a class="foot-phone" data-href-tel="phone"><span data-s="phone"></span></a><small>Emergency: <a class="inline" data-href-tel="emergency_phone"><span data-s="emergency_phone"></span></a> (ambulance)</small></div>
+    </div>
+    <div class="wrap foot-bottom"><span>© <span id="yr"></span> <span data-s="hospital_name"></span>. All rights reserved.</span><span>Your data is used only to manage your care.</span></div>
+  </footer>
+
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><span data-icon="whatsapp"></span><span class="wa-tip">Book on WhatsApp</span></a>
+
+  <!-- BOOKING DRAWER -->
+  <div class="overlay" id="bookOverlay" hidden>
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+      <div class="drawer-head">
+        <button class="icon-btn" id="bookBack" aria-label="Back"><span data-icon="arrowLeft"></span></button>
+        <div class="steps" id="steps"></div>
+        <button class="icon-btn" data-close aria-label="Close"><span data-icon="x"></span></button>
+      </div>
+      <div class="drawer-body" id="bookBody"></div>
+    </div>
+  </div>
+
+  <!-- POST MODAL -->
+  <div class="overlay" id="postOverlay" hidden>
+    <article class="modal post-modal" role="dialog" aria-modal="true">
+      <button class="icon-btn modal-x" data-close aria-label="Close"><span data-icon="x"></span></button>
+      <div id="postBody"></div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/site.js"></script>
+</body>
+</html>

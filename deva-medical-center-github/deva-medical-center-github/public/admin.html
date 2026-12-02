@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Staff portal — Deva Medical Center</title>
+  <link rel="icon" type="image/png" href="img/deva-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="login" class="login" hidden>
+    <div class="login-art">
+      <div class="brand-row" id="loginBrand"><img class="login-logo" src="img/deva-logo-light.png" alt="Deva Medical Center"></div>
+      <h1>Staff portal</h1>
+      <p>Appointments, patients, doctors' schedules, website content and WhatsApp — in one place.</p>
+      <ul><li>Live reception queue</li><li>Daily printable reports</li><li>Role-based access set by the super admin</li></ul>
+    </div>
+    <form class="login-card" id="loginForm">
+      <h2>Sign in</h2>
+      <p class="muted">Use the account given to you by the super admin.</p>
+      <label>Email<input name="email" type="email" required autocomplete="username" /></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password" /></label>
+      <div id="loginErr"></div>
+      <button class="btn btn-primary btn-block">Sign in</button>
+      <a href="/" class="back-site">← Back to website</a>
+    </form>
+  </section>
+
+  <!-- APP -->
+  <div id="app" class="app" hidden>
+    <aside class="side" id="side">
+      <a class="side-brand" href="#/dashboard"><img class="side-logo" id="sideLogo" src="img/deva-logo-light.png" alt="Deva Medical Center"><small>Staff portal</small><b id="sideHospital" hidden>Deva Medical Center</b></a>
+      <nav id="sideNav"></nav>
+      <div class="side-foot">
+        <a href="/" target="_blank" class="side-link" id="viewSite"></a>
+        <div class="me" id="me"></div>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn only-sm" id="menuBtn" aria-label="Menu"></button>
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="top-actions" id="topActions"></div>
+      </header>
+      <main class="content" id="view"></main>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="modal" hidden><div class="modal" id="modalBox"></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
